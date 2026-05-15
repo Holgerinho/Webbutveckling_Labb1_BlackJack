@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="sv">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Black Jack</title>
+		<link rel="stylesheet" href="assets/css/style.css" />
+	</head>
+	<body>
+		<main class="app">
+			<header class="hero">
+				<div>
+					<p class="eyebrow">Kortspel</p>
+					<h1>Black Jack</h1>
+					  <p class="subtext">Logga in, satsa och spela mot dealern.</p>
+				</div>
+				<div class="chip">21</div>
+			</header>
+
+			<section id="login-section" class="panel">
+				<h2>Logga in</h2>
+				<p class="muted">
+					  Ny användare skapas automatiskt vid första inloggning.
+				</p>
+				<div class="field-grid">
+					<label>
+						Användarnamn
+						<input type="text" id="username" placeholder="ditt namn" />
+					</label>
+					<label>
+						Lösenord
+						<input type="password" id="password" placeholder="******" />
+					</label>
+				</div>
+				<button id="login-btn" class="primary">Logga in</button>
+				<p id="login-message" class="status"></p>
+			</section>
+
+			<section id="game-section" class="panel hidden">
+				<div class="top-row">
+					<div>
+						<p class="muted">Inloggad som</p>
+						<h3 id="current-user">-</h3>
+					</div>
+					<div class="bank">
+						<p class="muted">Kassa</p>
+						<div class="money">
+							<span id="money">0</span> kr
+						</div>
+					</div>
+					<button id="logout-btn" class="ghost logout">Logga ut</button>
+				</div>
+
+				<div class="panel inner">
+					<div class="field-grid">
+						<label>
+							Insats
+							<input type="number" id="bet" min="1" placeholder="100" />
+						</label>
+						<label>
+							  Fyll på kassa
+							<input type="number" id="add-money" min="1" placeholder="200" />
+						</label>
+					</div>
+					<div class="button-row">
+						<button id="start-game-btn" class="primary">Starta spel</button>
+						<button id="add-money-btn">Fyll på</button>
+					</div>
+				</div>
+
+				<div class="table-grid">
+					<div class="table-area">
+						<div class="area-header">
+							<h3>Dealer</h3>
+							  <p>Poäng: <span id="dealer-score">0</span></p>
+						</div>
+						<div id="dealer-cards" class="card-row"></div>
+					</div>
+					<div class="table-area">
+						<div class="area-header">
+							<h3>Du</h3>
+							  <p>Poäng: <span id="player-score">0</span></p>
+						</div>
+						<div id="player-cards" class="card-row"></div>
+					</div>
+				</div>
+
+				<div class="button-row">
+					<button id="hit-btn">Dra kort</button>
+					<button id="stand-btn">Stanna</button>
+					<button id="restart-btn" class="ghost">Spela igen</button>
+				</div>
+
+				<p id="message" class="status"></p>
+			</section>
+		</main>
+
+		<script src="assets/js/script.js"></script>
+	</body>
+</html>
